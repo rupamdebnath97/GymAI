@@ -1,9 +1,9 @@
-import { View, Text, StyleSheet, Pressable } from "react-native";
+import { StyleSheet, Text, View } from "react-native";
 
-import { Colors } from "../theme/colors";
 import { router } from "expo-router";
 import Button from "../components/Button";
 import FeatureRow from "../components/FeatureRow";
+import { Colors } from "../theme/colors";
 
 export default function Index() {
   return (
@@ -49,9 +49,13 @@ export default function Index() {
         </View>
 
         {/* Button */}
-        <Button
+        {/* <Button
           label="GET STARTED"
           onPress={() => router.push("/onboarding")}
+        /> */}
+        <Button
+          label="VIEW WORKOUT LIST"
+          onPress={() => router.push("/workout-list")}
         />
 
         <Text style={styles.footer}>YOUR TRAINING. YOUR DATA. YOUR AI.</Text>
