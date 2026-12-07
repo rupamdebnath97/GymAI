@@ -1,18 +1,20 @@
 import {
-    FlatList,
-    Pressable,
-    StyleSheet,
-    Text,
-    TextInput,
-    View,
+  FlatList,
+  Pressable,
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
 } from "react-native";
 
 import { useState } from "react";
+
+import ExerciseCard from "../components/ExerciseCard";
 import { Colors } from "../theme/colors";
+import type { Exercise } from "../types/exercise";
 
 export default function WorkoutList() {
-  // 1. Store workout exercises in state
-  const [exercises, setExercises] = useState([
+  const [exercises, setExercises] = useState<Exercise[]>([
     {
       id: "1",
       name: "Bench Press",
@@ -39,16 +41,15 @@ export default function WorkoutList() {
     },
   ]);
 
-  // 2. Store the new exercise name
   const [newExercise, setNewExercise] = useState("");
 
-  // 3. Add a new exercise
+  // Add a new exercise
   const addExercise = () => {
     if (!newExercise.trim()) {
       return;
     }
 
-    const newItem = {
+    const newItem: Exercise = {
       id: Date.now().toString(),
       name: newExercise.trim(),
       sets: 3,
@@ -62,19 +63,22 @@ export default function WorkoutList() {
     setNewExercise("");
   };
 
-  // 4. Remove an exercise
+  // Delete an exercise
   const removeExercise = (id: string) => {
     setExercises((currentExercises) =>
       currentExercises.filter((exercise) => exercise.id !== id),
     );
   };
 
-  // 5. Increase exercise weight
+  // Increase exercise weight
   const increaseWeight = (id: string) => {
     setExercises((currentExercises) =>
       currentExercises.map((exercise) =>
         exercise.id === id
-          ? { ...exercise, weight: exercise.weight + 2.5 }
+          ? {
+              ...exercise,
+              weight: exercise.weight + 2.5,
+            }
           : exercise,
       ),
     );
@@ -105,35 +109,11 @@ export default function WorkoutList() {
           </View>
         }
         renderItem={({ item }) => (
-          <View style={styles.exerciseCard}>
-            <View style={styles.exerciseInfo}>
-              <Text style={styles.exerciseName}>{item.name}</Text>
-
-              <Text style={styles.exerciseDetails}>
-                {item.sets} sets × {item.reps} reps
-              </Text>
-
-              <Text style={styles.muscle}>{item.muscle}</Text>
-
-              <Text style={styles.weight}>Weight: {item.weight} kg</Text>
-            </View>
-
-            <View style={styles.actions}>
-              <Pressable
-                style={styles.updateButton}
-                onPress={() => increaseWeight(item.id)}
-              >
-                <Text style={styles.actionText}>+2.5 kg</Text>
-              </Pressable>
-
-              <Pressable
-                style={styles.deleteButton}
-                onPress={() => removeExercise(item.id)}
-              >
-                <Text style={styles.deleteText}>DELETE</Text>
-              </Pressable>
-            </View>
-          </View>
+          <ExerciseCard
+            exercise={item}
+            onDelete={removeExercise}
+            onIncreaseWeight={increaseWeight}
+          />
         )}
         ListEmptyComponent={
           <Text style={styles.emptyText}>No exercises added yet.</Text>
@@ -196,74 +176,6 @@ const styles = StyleSheet.create({
 
   addButtonText: {
     color: Colors.background,
-    fontWeight: "bold",
-  },
-
-  exerciseCard: {
-    backgroundColor: Colors.surface,
-    borderRadius: 14,
-    padding: 16,
-    marginBottom: 14,
-    borderWidth: 1,
-    borderColor: Colors.border,
-  },
-
-  exerciseInfo: {
-    marginBottom: 15,
-  },
-
-  exerciseName: {
-    color: Colors.text,
-    fontSize: 16,
-    fontWeight: "bold",
-  },
-
-  exerciseDetails: {
-    color: Colors.secondaryText,
-    fontSize: 13,
-    marginTop: 7,
-  },
-
-  muscle: {
-    color: Colors.primary,
-    fontSize: 12,
-    marginTop: 5,
-  },
-
-  weight: {
-    color: Colors.text,
-    fontSize: 14,
-    marginTop: 8,
-  },
-
-  actions: {
-    flexDirection: "row",
-    gap: 10,
-  },
-
-  updateButton: {
-    backgroundColor: "#26351E",
-    padding: 10,
-    borderRadius: 8,
-    flex: 1,
-    alignItems: "center",
-  },
-
-  deleteButton: {
-    backgroundColor: "#3A2020",
-    padding: 10,
-    borderRadius: 8,
-    flex: 1,
-    alignItems: "center",
-  },
-
-  actionText: {
-    color: Colors.primary,
-    fontWeight: "bold",
-  },
-
-  deleteText: {
-    color: "#FF6464",
     fontWeight: "bold",
   },
 
